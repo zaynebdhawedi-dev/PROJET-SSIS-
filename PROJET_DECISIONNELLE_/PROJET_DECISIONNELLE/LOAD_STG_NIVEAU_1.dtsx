@@ -1,0 +1,2688 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/8/2025 10:10:42 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ZAYNEB_DHAWEDI"
+  DTS:CreatorName="ZAYNEB_DHAWEDI\zayne"
+  DTS:DTSID="{03680503-F37C-4250-8C9C-0431E77450C2}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="13.0.2165.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="LOAD_STG_NIVEAU_1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="31"
+  DTS:VersionGUID="{134BC540-D364-4BCB-A272-BC01F73B5CC1}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[File_Categorie]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{DC91755F-642D-488F-B73E-277DA03FC46C}"
+      DTS:ObjectName="File_Categorie">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\zayne\Desktop\BD\SOURCES\ICOM_20230308_CATEGORY.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CD_CATEGORIE"
+              DTS:DTSID="{B24610A2-6E6B-4029-B92D-8B68903B10CC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LB_CATEGORIE"
+              DTS:DTSID="{1D7B444E-A143-4951-BC3F-3EF0B896BD82}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[File_Client]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{D1028E3F-C8B8-454D-9D12-3D8CFE661F3A}"
+      DTS:ObjectName="File_Client">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\zayne\Desktop\BD\SOURCES\ICOM_20230308_CUSTOMER.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ID_CLIENT"
+              DTS:DTSID="{64CB9257-98E1-422B-AB87-B177EC056061}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NOM_CLIENT"
+              DTS:DTSID="{A72EEE1A-39D7-4D73-8002-74EA30DBCD4F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PREN_CLIENT"
+              DTS:DTSID="{640A41A2-45E9-40D8-84BC-934CEB5E0DCA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CD_POSTAL_CLIENT"
+              DTS:DTSID="{8A40FE85-F2DF-4741-8DDB-956F29DB1410}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="VILLE_CLIENT"
+              DTS:DTSID="{770B473C-3E6D-4F1A-85F6-D137218B0181}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PAYS_CLIENT"
+              DTS:DTSID="{78FD31DD-E426-4D6B-9784-087F4AF4232F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="REGION_CLIENT"
+              DTS:DTSID="{BB18B16F-DA78-49D3-ACB8-51517A41749D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CD_TYPE_CLIENT"
+              DTS:DTSID="{FAEA68BC-BB5E-4BB3-AFD3-D4716154B225}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[File_Produit]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{79215FD9-D3DE-4404-8DAD-BCC3936A6A61}"
+      DTS:ObjectName="File_Produit">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\zayne\Desktop\BD\SOURCES\ICOM_20230308_PRODUIT.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CD_PRODUIT"
+              DTS:DTSID="{EBE09896-D8F4-46E8-8FF8-A683EC3D4B01}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="250"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NOM_PRODUIT"
+              DTS:DTSID="{842E6368-16D5-4021-8FDB-C37D8D237F42}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PRIX_ACHAT_PRODUIT"
+              DTS:DTSID="{54BFCDA2-7527-4DF1-B37F-D0230049E271}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PRIX_VENTE_PRODUIT"
+              DTS:DTSID="{2EBC7229-DE9C-4415-8B29-116D31CD4F1B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CD_SOUS_CATEGORIE"
+              DTS:DTSID="{93A6E7C9-2F0C-4804-8F63-D5AE393B0774}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[File_sous_categorie]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{ACF9BD8D-D3BB-4C1B-BE58-074F74A57317}"
+      DTS:ObjectName="File_sous_categorie">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\zayne\Desktop\BD\SOURCES\ICOM_20230308_SOUS_CATEGORIE.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CD_SOUS_CATEGORIE"
+              DTS:DTSID="{432D462B-5D82-41AA-AEEF-F91EAFBE24B1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LB_SOUS_CATEGORIE"
+              DTS:DTSID="{C2BF0415-DD5F-4142-8E2C-3DD58D9C60EC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CD_CATEGORIE"
+              DTS:DTSID="{E392A978-2EA3-4BD6-B1B9-1D9AA7C90B36}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[File_Type_Client]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{ACBCBFF3-A259-4492-BABF-F6DE276AFDD8}"
+      DTS:ObjectName="File_Type_Client">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\zayne\Desktop\BD\SOURCES\ICOM_20230308_TYPE_CLIENT.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CD_TYPE_CLIENT"
+              DTS:DTSID="{2C297D29-0DA3-49D3-8675-9DF18DC47107}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LB_TYPE_CLIENT"
+              DTS:DTSID="{97DFB971-FF77-4230-ABC9-148BC4363ABD}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load Client_STG"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{b28f8bed-9b91-4a0e-8a90-81deabf690fe}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Client_STG"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Client_STG\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[Client_STG1]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Client_STG\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{36ECC4CE-54D6-4A71-818E-494A3198F236}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BD_STG_NV1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CD_TYPE_CLIENT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CD_TYPE_CLIENT"
+                      externalMetadataColumnId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CD_TYPE_CLIENT]"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[CD_TYPE_CLIENT]" />
+                    <inputColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ID_CLIENT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ID_CLIENT"
+                      externalMetadataColumnId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ID_CLIENT]"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[ID_CLIENT]" />
+                    <inputColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NOM_CLIENT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="NOM_CLIENT"
+                      externalMetadataColumnId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NOM_CLIENT]"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[NOM_CLIENT]" />
+                    <inputColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PREN_CLIENT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PREN_CLIENT"
+                      externalMetadataColumnId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PREN_CLIENT]"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[PREN_CLIENT]" />
+                    <inputColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CD_POSTAL_CLIENT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CD_POSTAL_CLIENT"
+                      externalMetadataColumnId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CD_POSTAL_CLIENT]"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[CD_POSTAL_CLIENT]" />
+                    <inputColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[VILLE_CLIENT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="VILLE_CLIENT"
+                      externalMetadataColumnId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[VILLE_CLIENT]"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[VILLE_CLIENT]" />
+                    <inputColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PAYS_CLIENT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PAYS_CLIENT"
+                      externalMetadataColumnId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PAYS_CLIENT]"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[PAYS_CLIENT]" />
+                    <inputColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[REGION_CLIENT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="REGION_CLIENT"
+                      externalMetadataColumnId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[REGION_CLIENT]"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[REGION_CLIENT]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CD_TYPE_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_TYPE_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ID_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ID_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NOM_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="NOM_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PREN_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PREN_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CD_POSTAL_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_POSTAL_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[VILLE_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="VILLE_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PAYS_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PAYS_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[REGION_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="REGION_CLIENT" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Client_STG\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Client_STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Client_STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Client_STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Client_STG\Source_Client"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Source_Client"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Client_STG\Source_Client.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[File_Client]"
+                  connectionManagerRefId="Package.ConnectionManagers[File_Client]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[CD_TYPE_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[CD_TYPE_CLIENT]"
+                      length="50"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[CD_TYPE_CLIENT]"
+                      name="CD_TYPE_CLIENT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[ID_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[ID_CLIENT]"
+                      length="50"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[ID_CLIENT]"
+                      name="ID_CLIENT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[NOM_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[NOM_CLIENT]"
+                      length="50"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[NOM_CLIENT]"
+                      name="NOM_CLIENT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[PREN_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[PREN_CLIENT]"
+                      length="50"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[PREN_CLIENT]"
+                      name="PREN_CLIENT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[CD_POSTAL_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[CD_POSTAL_CLIENT]"
+                      length="50"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[CD_POSTAL_CLIENT]"
+                      name="CD_POSTAL_CLIENT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[VILLE_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[VILLE_CLIENT]"
+                      length="50"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[VILLE_CLIENT]"
+                      name="VILLE_CLIENT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[PAYS_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[PAYS_CLIENT]"
+                      length="50"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[PAYS_CLIENT]"
+                      name="PAYS_CLIENT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[REGION_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[REGION_CLIENT]"
+                      length="50"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].Columns[REGION_CLIENT]"
+                      name="REGION_CLIENT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[CD_TYPE_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_TYPE_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[ID_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ID_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[NOM_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="NOM_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[PREN_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PREN_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[CD_POSTAL_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_POSTAL_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[VILLE_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="VILLE_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[PAYS_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PAYS_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output].ExternalColumns[REGION_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="REGION_CLIENT" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Client_STG.Paths[Flat File Source Output]"
+              endId="Package\Load Client_STG\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Load Client_STG\Source_Client.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Produit STG"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{ba4e8b8b-4618-49fb-90ce-d6b62944bd8a}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Produit STG"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Produit STG\Produit_STG"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Produit_STG"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[Produit_STG1]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Produit STG\Produit_STG.Connections[OleDbConnection]"
+                  connectionManagerID="{36ECC4CE-54D6-4A71-818E-494A3198F236}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BD_STG_NV1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].Columns[CD_PRODUIT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CD_PRODUIT"
+                      externalMetadataColumnId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].ExternalColumns[CD_PRODUIT]"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[CD_PRODUIT]" />
+                    <inputColumn
+                      refId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].Columns[NOM_PRODUIT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="250"
+                      cachedName="NOM_PRODUIT"
+                      externalMetadataColumnId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].ExternalColumns[NOM_PRODUIT]"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[NOM_PRODUIT]" />
+                    <inputColumn
+                      refId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].Columns[PRIX_ACHAT_PRODUIT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PRIX_ACHAT_PRODUIT"
+                      externalMetadataColumnId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].ExternalColumns[PRIX_ACHAT_PRODUIT]"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[PRIX_ACHAT_PRODUIT]" />
+                    <inputColumn
+                      refId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].Columns[PRIX_VENTE_PRODUIT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PRIX_VENTE_PRODUIT"
+                      externalMetadataColumnId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].ExternalColumns[PRIX_VENTE_PRODUIT]"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[PRIX_VENTE_PRODUIT]" />
+                    <inputColumn
+                      refId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].Columns[CD_SOUS_CATEGORIE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CD_SOUS_CATEGORIE"
+                      externalMetadataColumnId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].ExternalColumns[CD_SOUS_CATEGORIE]"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[CD_SOUS_CATEGORIE]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].ExternalColumns[CD_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_PRODUIT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].ExternalColumns[NOM_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="NOM_PRODUIT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].ExternalColumns[PRIX_ACHAT_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PRIX_ACHAT_PRODUIT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].ExternalColumns[PRIX_VENTE_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PRIX_VENTE_PRODUIT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input].ExternalColumns[CD_SOUS_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_SOUS_CATEGORIE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Produit STG\Produit_STG.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Produit STG\Produit_STG.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Produit STG\Produit_STG.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Produit STG\Produit_STG.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Produit STG\Produit_STG.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Produit STG\Source Produit"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Source Produit"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Produit STG\Source Produit.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[File_Produit]"
+                  connectionManagerRefId="Package.ConnectionManagers[File_Produit]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[CD_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].ExternalColumns[CD_PRODUIT]"
+                      length="50"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[CD_PRODUIT]"
+                      name="CD_PRODUIT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[NOM_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].ExternalColumns[NOM_PRODUIT]"
+                      length="250"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[NOM_PRODUIT]"
+                      name="NOM_PRODUIT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[PRIX_ACHAT_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].ExternalColumns[PRIX_ACHAT_PRODUIT]"
+                      length="50"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[PRIX_ACHAT_PRODUIT]"
+                      name="PRIX_ACHAT_PRODUIT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[PRIX_VENTE_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].ExternalColumns[PRIX_VENTE_PRODUIT]"
+                      length="50"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[PRIX_VENTE_PRODUIT]"
+                      name="PRIX_VENTE_PRODUIT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[CD_SOUS_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].ExternalColumns[CD_SOUS_CATEGORIE]"
+                      length="50"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].Columns[CD_SOUS_CATEGORIE]"
+                      name="CD_SOUS_CATEGORIE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].ExternalColumns[CD_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_PRODUIT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].ExternalColumns[NOM_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="NOM_PRODUIT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].ExternalColumns[PRIX_ACHAT_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PRIX_ACHAT_PRODUIT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].ExternalColumns[PRIX_VENTE_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PRIX_VENTE_PRODUIT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output].ExternalColumns[CD_SOUS_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_SOUS_CATEGORIE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Produit STG.Paths[Flat File Source Output]"
+              endId="Package\Load Produit STG\Produit_STG.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Load Produit STG\Source Produit.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Type_Client STG"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{84c097bb-a010-4f9e-99ba-6cf6d68dff76}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Type_Client STG"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Type_Client STG\Destination Type Client"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination Type Client"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[Type Client_STG1]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Type_Client STG\Destination Type Client.Connections[OleDbConnection]"
+                  connectionManagerID="{36ECC4CE-54D6-4A71-818E-494A3198F236}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BD_STG_NV1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Type_Client STG\Destination Type Client.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Type_Client STG\Destination Type Client.Inputs[OLE DB Destination Input].Columns[CD_TYPE_CLIENT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CD_TYPE_CLIENT"
+                      externalMetadataColumnId="Package\Load Type_Client STG\Destination Type Client.Inputs[OLE DB Destination Input].ExternalColumns[CD_TYPE_CLIENT]"
+                      lineageId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Output].Columns[CD_TYPE_CLIENT]" />
+                    <inputColumn
+                      refId="Package\Load Type_Client STG\Destination Type Client.Inputs[OLE DB Destination Input].Columns[LB_TYPE_CLIENT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="LB_TYPE_CLIENT"
+                      externalMetadataColumnId="Package\Load Type_Client STG\Destination Type Client.Inputs[OLE DB Destination Input].ExternalColumns[LB_TYPE_CLIENT]"
+                      lineageId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Output].Columns[LB_TYPE_CLIENT]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Type_Client STG\Destination Type Client.Inputs[OLE DB Destination Input].ExternalColumns[CD_TYPE_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_TYPE_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Type_Client STG\Destination Type Client.Inputs[OLE DB Destination Input].ExternalColumns[LB_TYPE_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LB_TYPE_CLIENT" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Type_Client STG\Destination Type Client.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Type_Client STG\Destination Type Client.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Type_Client STG\Destination Type Client.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Type_Client STG\Destination Type Client.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Type_Client STG\Destination Type Client.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Type_Client STG\Destination Type Client.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Type_Client STG\Source Type Client"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Source Type Client"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Type_Client STG\Source Type Client.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[File_Type_Client]"
+                  connectionManagerRefId="Package.ConnectionManagers[File_Type_Client]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Output].Columns[CD_TYPE_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Output].ExternalColumns[CD_TYPE_CLIENT]"
+                      length="50"
+                      lineageId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Output].Columns[CD_TYPE_CLIENT]"
+                      name="CD_TYPE_CLIENT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Output].Columns[LB_TYPE_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Output].ExternalColumns[LB_TYPE_CLIENT]"
+                      length="50"
+                      lineageId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Output].Columns[LB_TYPE_CLIENT]"
+                      name="LB_TYPE_CLIENT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Output].ExternalColumns[CD_TYPE_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_TYPE_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Output].ExternalColumns[LB_TYPE_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LB_TYPE_CLIENT" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Type_Client STG.Paths[Flat File Source Output]"
+              endId="Package\Load Type_Client STG\Destination Type Client.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Load Type_Client STG\Source Type Client.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load_Categorie STG"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{66d87ce6-c0a2-41ca-9b2c-16a186a100b1}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load_Categorie STG"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load_Categorie STG\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[Categorie_STG1]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load_Categorie STG\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{36ECC4CE-54D6-4A71-818E-494A3198F236}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BD_STG_NV1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load_Categorie STG\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load_Categorie STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CD_CATEGORIE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CD_CATEGORIE"
+                      externalMetadataColumnId="Package\Load_Categorie STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CD_CATEGORIE]"
+                      lineageId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Output].Columns[CD_CATEGORIE]" />
+                    <inputColumn
+                      refId="Package\Load_Categorie STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LB_CATEGORIE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="LB_CATEGORIE"
+                      externalMetadataColumnId="Package\Load_Categorie STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LB_CATEGORIE]"
+                      lineageId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Output].Columns[LB_CATEGORIE]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load_Categorie STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CD_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_CATEGORIE" />
+                    <externalMetadataColumn
+                      refId="Package\Load_Categorie STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LB_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LB_CATEGORIE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load_Categorie STG\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load_Categorie STG\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load_Categorie STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load_Categorie STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load_Categorie STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load_Categorie STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load_Categorie STG\Source Categorie"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1036"
+              name="Source Categorie"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load_Categorie STG\Source Categorie.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[File_Categorie]"
+                  connectionManagerRefId="Package.ConnectionManagers[File_Categorie]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Output].Columns[CD_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Output].ExternalColumns[CD_CATEGORIE]"
+                      length="50"
+                      lineageId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Output].Columns[CD_CATEGORIE]"
+                      name="CD_CATEGORIE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Output].Columns[LB_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Output].ExternalColumns[LB_CATEGORIE]"
+                      length="50"
+                      lineageId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Output].Columns[LB_CATEGORIE]"
+                      name="LB_CATEGORIE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Output].ExternalColumns[CD_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_CATEGORIE" />
+                    <externalMetadataColumn
+                      refId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Output].ExternalColumns[LB_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LB_CATEGORIE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load_Categorie STG.Paths[Flat File Source Output]"
+              endId="Package\Load_Categorie STG\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Load_Categorie STG\Source Categorie.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load_Sous_Categorie_STG"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{FABD3243-8730-498C-8DBB-D7A9E2DBAE65}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load_Sous_Categorie_STG"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load_Sous_Categorie_STG\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[Sous_Categorie_STG1]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{36ECC4CE-54D6-4A71-818E-494A3198F236}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BD_STG_NV1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CD_SOUS_CATEGORIE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CD_SOUS_CATEGORIE"
+                      externalMetadataColumnId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CD_SOUS_CATEGORIE]"
+                      lineageId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].Columns[CD_SOUS_CATEGORIE]" />
+                    <inputColumn
+                      refId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LB_SOUS_CATEGORIE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="LB_SOUS_CATEGORIE"
+                      externalMetadataColumnId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LB_SOUS_CATEGORIE]"
+                      lineageId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].Columns[LB_SOUS_CATEGORIE]" />
+                    <inputColumn
+                      refId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CD_CATEGORIE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CD_CATEGORIE"
+                      externalMetadataColumnId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CD_CATEGORIE]"
+                      lineageId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].Columns[CD_CATEGORIE]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CD_SOUS_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_SOUS_CATEGORIE" />
+                    <externalMetadataColumn
+                      refId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LB_SOUS_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LB_SOUS_CATEGORIE" />
+                    <externalMetadataColumn
+                      refId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CD_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_CATEGORIE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Source_Sous_Categorie"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[File_sous_categorie]"
+                  connectionManagerRefId="Package.ConnectionManagers[File_sous_categorie]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].Columns[CD_SOUS_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].ExternalColumns[CD_SOUS_CATEGORIE]"
+                      length="50"
+                      lineageId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].Columns[CD_SOUS_CATEGORIE]"
+                      name="CD_SOUS_CATEGORIE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].Columns[LB_SOUS_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].ExternalColumns[LB_SOUS_CATEGORIE]"
+                      length="50"
+                      lineageId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].Columns[LB_SOUS_CATEGORIE]"
+                      name="LB_SOUS_CATEGORIE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].Columns[CD_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].ExternalColumns[CD_CATEGORIE]"
+                      length="50"
+                      lineageId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].Columns[CD_CATEGORIE]"
+                      name="CD_CATEGORIE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].ExternalColumns[CD_SOUS_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_SOUS_CATEGORIE" />
+                    <externalMetadataColumn
+                      refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].ExternalColumns[LB_SOUS_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LB_SOUS_CATEGORIE" />
+                    <externalMetadataColumn
+                      refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output].ExternalColumns[CD_CATEGORIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_CATEGORIE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load_Sous_Categorie_STG.Paths[Flat File Source Output]"
+              endId="Package\Load_Sous_Categorie_STG\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Vider_Tables_STG1"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2a8cedde-b6a1-43ce-b467-7074f5595cb0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Vider_Tables_STG1"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{36ECC4CE-54D6-4A71-818E-494A3198F236}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [Type Client_STG1]&#xA;&#xA;GO&#xA;Truncate table Client_STG1&#xA;GO&#xA;Truncate table Categorie_STG1&#xA;GO&#xA;Truncate table Sous_Categorie_STG1&#xA;GO&#xA;Truncate table  Produit_STG1" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{6CFE7CF3-6424-4DAB-ADDC-5C433A41D85A}"
+      DTS:From="Package\Load Type_Client STG"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load Client_STG" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{5F3861D4-C25B-4C7C-98EB-2AAF888BFF79}"
+      DTS:From="Package\Load Client_STG"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load_Categorie STG" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{05032D78-F2AC-452E-9D10-81A7CADCF12F}"
+      DTS:From="Package\Load_Categorie STG"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Load_Sous_Categorie_STG" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{804AAD6F-6105-4098-8366-8458715799AB}"
+      DTS:From="Package\Load_Sous_Categorie_STG"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Load Produit STG" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{448FD29F-4E04-4A00-9051-4A3AAEBE8060}"
+      DTS:From="Package\Vider_Tables_STG1"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Load Type_Client STG" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\Load Client_STG"
+          TopLeft="396.000005722046,93.0823519802422" />
+        <NodeLayout
+          Size="160,41.6"
+          Id="Package\Load Produit STG"
+          TopLeft="241.714288808862,354.258827072856" />
+        <NodeLayout
+          Size="182.4,41.6"
+          Id="Package\Load Type_Client STG"
+          TopLeft="244.000003133502,20.8470582744242" />
+        <NodeLayout
+          Size="174.4,41.6"
+          Id="Package\Load_Categorie STG"
+          TopLeft="244.000004155296,186.588237910947" />
+        <NodeLayout
+          Size="204.8,41.6"
+          Id="Package\Load_Sous_Categorie_STG"
+          TopLeft="371.428577753962,273.458827364568" />
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\Vider_Tables_STG1"
+          TopLeft="0.571427559366128,23.3411739481358" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="335.200003133502,62.4470582744242">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="138.800002588544,30.635293705818"
+              Start="0,0"
+              End="138.800002588544,23.135293705818">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.317646852909" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.317646852909"
+                    Point2="0,15.317646852909"
+                    Point3="4,15.317646852909" />
+                  <mssgle:LineSegment
+                    End="134.800002588544,15.317646852909" />
+                  <mssgle:CubicBezierSegment
+                    Point1="134.800002588544,15.317646852909"
+                    Point2="138.800002588544,15.317646852909"
+                    Point3="138.800002588544,19.317646852909" />
+                  <mssgle:LineSegment
+                    End="138.800002588544,23.135293705818" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="474.000005722046,134.682351980242">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-142.800001566751,51.9058859307049"
+              Start="0,0"
+              End="-142.800001566751,44.4058859307049">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.9529429653525" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.9529429653525"
+                    Point2="0,25.9529429653525"
+                    Point3="-4,25.9529429653525" />
+                  <mssgle:LineSegment
+                    End="-138.800001566751,25.9529429653525" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-138.800001566751,25.9529429653525"
+                    Point2="-142.800001566751,25.9529429653525"
+                    Point3="-142.800001566751,29.9529429653525" />
+                  <mssgle:LineSegment
+                    End="-142.800001566751,44.4058859307049" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="331.200004155295,228.188237910947">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="142.628573598667,45.2705894536213"
+              Start="0,0"
+              End="142.628573598667,37.7705894536213">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.6352947268107" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.6352947268107"
+                    Point2="0,22.6352947268107"
+                    Point3="4,22.6352947268107" />
+                  <mssgle:LineSegment
+                    End="138.628573598667,22.6352947268107" />
+                  <mssgle:CubicBezierSegment
+                    Point1="138.628573598667,22.6352947268107"
+                    Point2="142.628573598667,22.6352947268107"
+                    Point3="142.628573598667,26.6352947268107" />
+                  <mssgle:LineSegment
+                    End="142.628573598667,37.7705894536213" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="473.828577753962,315.058827364568">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-152.114288945101,39.199999708288"
+              Start="0,0"
+              End="-152.114288945101,31.699999708288">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.599999854144" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.599999854144"
+                    Point2="0,19.599999854144"
+                    Point3="-4,19.599999854144" />
+                  <mssgle:LineSegment
+                    End="-148.114288945101,19.599999854144" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-148.114288945101,19.599999854144"
+                    Point2="-152.114288945101,19.599999854144"
+                    Point3="-152.114288945101,23.599999854144" />
+                  <mssgle:LineSegment
+                    End="-152.114288945101,31.699999708288" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="170.171427559366,42.89411611128">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="73.8285755741357,0"
+              Start="0,0"
+              End="66.3285755741357,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="66.3285755741357,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Client_STG">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Load Client_STG\OLE DB Destination"
+          TopLeft="444.8,140" />
+        <NodeLayout
+          Size="142.4,41.6"
+          Id="Package\Load Client_STG\Source_Client"
+          TopLeft="138.285719093011,44.094119757682" />
+        <EdgeLayout
+          Id="Package\Load Client_STG.Paths[Flat File Source Output]"
+          TopLeft="209.485719093011,85.694119757682">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="320.514280906989,54.305880242318"
+              Start="0,0"
+              End="320.514280906989,46.805880242318">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.152940121159" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.152940121159"
+                    Point2="0,27.152940121159"
+                    Point3="4,27.152940121159" />
+                  <mssgle:LineSegment
+                    End="316.514280906989,27.152940121159" />
+                  <mssgle:CubicBezierSegment
+                    Point1="316.514280906989,27.152940121159"
+                    Point2="320.514280906989,27.152940121159"
+                    Point3="320.514280906989,31.152940121159" />
+                  <mssgle:LineSegment
+                    End="320.514280906989,46.805880242318" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Client_STG\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load Produit STG">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="136.8,41.6"
+          Id="Package\Load Produit STG\Produit_STG"
+          TopLeft="339.2,168" />
+        <NodeLayout
+          Size="147.2,41.6"
+          Id="Package\Load Produit STG\Source Produit"
+          TopLeft="88,47.2" />
+        <EdgeLayout
+          Id="Package\Load Produit STG.Paths[Flat File Source Output]"
+          TopLeft="161.6,88.8">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="246,79.2"
+              Start="0,0"
+              End="246,71.7">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.6" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,35.6"
+                    Point2="0,39.6"
+                    Point3="4,39.6" />
+                  <mssgle:LineSegment
+                    End="242,39.6" />
+                  <mssgle:CubicBezierSegment
+                    Point1="242,39.6"
+                    Point2="246,39.6"
+                    Point3="246,43.6" />
+                  <mssgle:LineSegment
+                    End="246,71.7" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Produit STG\Produit_STG">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load Type_Client STG">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="166.4,41.6"
+          Id="Package\Load Type_Client STG\Source Type Client"
+          TopLeft="103.42857318995,48.3294124425076" />
+        <NodeLayout
+          Size="187.2,41.6"
+          Id="Package\Load Type_Client STG\Destination Type Client"
+          TopLeft="282.285719093011,150.494119757682" />
+        <EdgeLayout
+          Id="Package\Load Type_Client STG.Paths[Flat File Source Output]"
+          TopLeft="186.62857318995,89.9294124425076">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="189.257145903062,60.5647073151744"
+              Start="0,0"
+              End="189.257145903062,53.0647073151744">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.2823536575872" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.2823536575872"
+                    Point2="0,30.2823536575872"
+                    Point3="4,30.2823536575872" />
+                  <mssgle:LineSegment
+                    End="185.257145903062,30.2823536575872" />
+                  <mssgle:CubicBezierSegment
+                    Point1="185.257145903062,30.2823536575872"
+                    Point2="189.257145903062,30.2823536575872"
+                    Point3="189.257145903062,34.2823536575872" />
+                  <mssgle:LineSegment
+                    End="189.257145903062,53.0647073151744" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Type_Client STG\Destination Type Client">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load_Categorie STG">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="158.4,41.6"
+          Id="Package\Load_Categorie STG\Source Categorie"
+          TopLeft="181.6,85.6" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Load_Categorie STG\OLE DB Destination"
+          TopLeft="337.6,191.2" />
+        <EdgeLayout
+          Id="Package\Load_Categorie STG.Paths[Flat File Source Output]"
+          TopLeft="260.8,127.2">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="162,64"
+              Start="0,0"
+              End="162,56.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28"
+                    Point2="0,32"
+                    Point3="4,32" />
+                  <mssgle:LineSegment
+                    End="158,32" />
+                  <mssgle:CubicBezierSegment
+                    Point1="158,32"
+                    Point2="162,32"
+                    Point3="162,36" />
+                  <mssgle:LineSegment
+                    End="162,56.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load_Categorie STG\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load_Sous_Categorie_STG">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="189.6,41.6"
+          Id="Package\Load_Sous_Categorie_STG\Source_Sous_Categorie"
+          TopLeft="60,60" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Load_Sous_Categorie_STG\OLE DB Destination"
+          TopLeft="283.2,185.6" />
+        <EdgeLayout
+          Id="Package\Load_Sous_Categorie_STG.Paths[Flat File Source Output]"
+          TopLeft="154.8,101.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="213.6,84"
+              Start="0,0"
+              End="213.6,76.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,38"
+                    Point2="0,42"
+                    Point3="4,42" />
+                  <mssgle:LineSegment
+                    End="209.6,42" />
+                  <mssgle:CubicBezierSegment
+                    Point1="209.6,42"
+                    Point2="213.6,42"
+                    Point3="213.6,46" />
+                  <mssgle:LineSegment
+                    End="213.6,76.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load_Sous_Categorie_STG\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

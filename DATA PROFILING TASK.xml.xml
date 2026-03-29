@@ -1,0 +1,706 @@
+<?xml version="1.0"?>
+<DataProfile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.microsoft.com/sqlserver/2008/DataDebugger/">
+  <ProfileVersion>1.0</ProfileVersion>
+  <DataSources>
+    <DtsDataSource ID="{7A6F09A8-17DF-453B-A6B4-5672C42588EF}" Name="DATA PROFILING TASK.xml.xml">
+      <DtsConnectionManagerID>DATA PROFILING TASK.xml.xml</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{D2AA5BC2-3315-48D6-8F16-ED0CE32BEFA7}" Name="Fichier_type_client.xml">
+      <DtsConnectionManagerID>Fichier_type_client.xml</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}" Name="localhost.BD_STG_NV1">
+      <DtsConnectionManagerID>localhost.BD_STG_NV1</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{B24DC8E6-8DE9-403B-BB89-0C2625BF747C}" Name="BD_DWH">
+      <DtsConnectionManagerID>BD_DWH</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{36ECC4CE-54D6-4A71-818E-494A3198F236}" Name="BD_STG_NV1">
+      <DtsConnectionManagerID>BD_STG_NV1</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{63628CF8-6C2E-4E4C-99A5-BBF4713864B0}" Name="BD_STG_NV2">
+      <DtsConnectionManagerID>BD_STG_NV2</DtsConnectionManagerID>
+    </DtsDataSource>
+  </DataSources>
+  <DataProfileInput>
+    <ProfileMode>Exact</ProfileMode>
+    <Timeout>0</Timeout>
+    <Requests>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Categorie_STG1" />
+        <Column IsWildCard="false" ColumnName="CD_CATEGORIE" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq1">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Client_STG1" />
+        <Column IsWildCard="false" ColumnName="ID_CLIENT" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq2">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Produit_STG1" />
+        <Column IsWildCard="false" ColumnName="CD_PRODUIT" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq3">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Sous_Categorie_STG1" />
+        <Column IsWildCard="false" ColumnName="CD_SOUS_CATEGORIE" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq4">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Type Client_STG1" />
+        <Column IsWildCard="false" ColumnName="CD_TYPE_CLIENT" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq5">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Client_STG1" />
+        <Column IsWildCard="false" ColumnName="CD_POSTAL_CLIENT" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnLengthDistributionProfileRequest ID="LengthDistReq">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Client_STG1" />
+        <Column IsWildCard="false" ColumnName="REGION_CLIENT" />
+        <IgnoreLeadingSpace>false</IgnoreLeadingSpace>
+        <IgnoreTrailingSpace>true</IgnoreTrailingSpace>
+      </ColumnLengthDistributionProfileRequest>
+      <ColumnValueDistributionProfileRequest ID="ValueDistReq">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Categorie_STG1" />
+        <Column IsWildCard="false" ColumnName="LB_CATEGORIE" />
+        <Option>FrequentValues</Option>
+        <FrequentValueThreshold>0.001</FrequentValueThreshold>
+      </ColumnValueDistributionProfileRequest>
+      <ColumnValueDistributionProfileRequest ID="ValueDistReq1">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Type Client_STG1" />
+        <Column IsWildCard="false" ColumnName="LB_TYPE_CLIENT" />
+        <Option>FrequentValues</Option>
+        <FrequentValueThreshold>0.001</FrequentValueThreshold>
+      </ColumnValueDistributionProfileRequest>
+      <ColumnValueDistributionProfileRequest ID="ValueDistReq2">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Sous_Categorie_STG1" />
+        <Column IsWildCard="false" ColumnName="LB_SOUS_CATEGORIE" />
+        <Option>FrequentValues</Option>
+        <FrequentValueThreshold>0.001</FrequentValueThreshold>
+      </ColumnValueDistributionProfileRequest>
+      <ColumnValueDistributionProfileRequest ID="ValueDistReq3">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Client_STG1" />
+        <Column IsWildCard="false" ColumnName="PAYS_CLIENT" />
+        <Option>FrequentValues</Option>
+        <FrequentValueThreshold>0.001</FrequentValueThreshold>
+      </ColumnValueDistributionProfileRequest>
+    </Requests>
+  </DataProfileInput>
+  <DataProfileOutput>
+    <Profiles>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq3" IsExact="true">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table DataSource="localhost" Database="BD_STG_NV1" Schema="dbo" Table="Sous_Categorie_STG1" RowCount="18" />
+        <Column Name="CD_SOUS_CATEGORIE" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1036" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnValueDistributionProfile IsExact="true" ProfileRequestID="ValueDistReq2">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table DataSource="localhost" Database="BD_STG_NV1" Schema="dbo" Table="Sous_Categorie_STG1" RowCount="18" />
+        <Column Name="LB_SOUS_CATEGORIE" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1036" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NumberOfDistinctValues>18</NumberOfDistinctValues>
+        <ValueDistribution>
+          <ValueDistributionItem>
+            <Value>Accessoires</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Art</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Bibliothèques</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Chaises</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Classeurs</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Éléments de fixation</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Enveloppes</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Équipements annexes</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Étiquettes</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Fournitures</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Machines</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Machines agricoles</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Meubles</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Papier</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Photocopieurs</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Stockage</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Tables</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Téléphones</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+        </ValueDistribution>
+      </ColumnValueDistributionProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq4" IsExact="true">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table DataSource="localhost" Database="BD_STG_NV1" Schema="dbo" Table="Type Client_STG1" RowCount="3" />
+        <Column Name="CD_TYPE_CLIENT" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1036" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnValueDistributionProfile IsExact="true" ProfileRequestID="ValueDistReq1">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table DataSource="localhost" Database="BD_STG_NV1" Schema="dbo" Table="Type Client_STG1" RowCount="3" />
+        <Column Name="LB_TYPE_CLIENT" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1036" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NumberOfDistinctValues>3</NumberOfDistinctValues>
+        <ValueDistribution>
+          <ValueDistributionItem>
+            <Value>Bureau à domicile</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Entreprise</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Grand public</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+        </ValueDistribution>
+      </ColumnValueDistributionProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq2" IsExact="true">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table DataSource="localhost" Database="BD_STG_NV1" Schema="dbo" Table="Produit_STG1" RowCount="3789" />
+        <Column Name="CD_PRODUIT" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1036" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq" IsExact="true">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table DataSource="localhost" Database="BD_STG_NV1" Schema="dbo" Table="Categorie_STG1" RowCount="3" />
+        <Column Name="CD_CATEGORIE" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1036" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnValueDistributionProfile IsExact="true" ProfileRequestID="ValueDistReq">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table DataSource="localhost" Database="BD_STG_NV1" Schema="dbo" Table="Categorie_STG1" RowCount="3" />
+        <Column Name="LB_CATEGORIE" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1036" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NumberOfDistinctValues>3</NumberOfDistinctValues>
+        <ValueDistribution>
+          <ValueDistributionItem>
+            <Value>Fournitures de bureau</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Mobilier</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Technologie</Value>
+            <Count>1</Count>
+          </ValueDistributionItem>
+        </ValueDistribution>
+      </ColumnValueDistributionProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq1" IsExact="true">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table DataSource="localhost" Database="BD_STG_NV1" Schema="dbo" Table="Client_STG1" RowCount="17416" />
+        <Column Name="ID_CLIENT" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1036" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq5" IsExact="true">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table DataSource="localhost" Database="BD_STG_NV1" Schema="dbo" Table="Client_STG1" RowCount="17416" />
+        <Column Name="CD_POSTAL_CLIENT" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1036" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnLengthDistributionProfile ProfileRequestID="LengthDistReq" IsExact="true">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table DataSource="localhost" Database="BD_STG_NV1" Schema="dbo" Table="Client_STG1" RowCount="17416" />
+        <Column Name="REGION_CLIENT" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1036" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IgnoreLeadingSpace>false</IgnoreLeadingSpace>
+        <IgnoreTrailingSpace>true</IgnoreTrailingSpace>
+        <MinLength>5</MinLength>
+        <MaxLength>21</MaxLength>
+        <LengthDistribution>
+          <LengthDistributionItem>
+            <Length>15</Length>
+            <Count>4526</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>6</Length>
+            <Count>181</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>21</Length>
+            <Count>629</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>7</Length>
+            <Count>921</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>18</Length>
+            <Count>1797</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>13</Length>
+            <Count>1681</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>5</Length>
+            <Count>1</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>16</Length>
+            <Count>885</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>17</Length>
+            <Count>3628</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>11</Length>
+            <Count>980</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>20</Length>
+            <Count>686</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>14</Length>
+            <Count>807</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>8</Length>
+            <Count>694</Count>
+          </LengthDistributionItem>
+        </LengthDistribution>
+      </ColumnLengthDistributionProfile>
+      <ColumnValueDistributionProfile IsExact="true" ProfileRequestID="ValueDistReq3">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table DataSource="localhost" Database="BD_STG_NV1" Schema="dbo" Table="Client_STG1" RowCount="17416" />
+        <Column Name="PAYS_CLIENT" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1036" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NumberOfDistinctValues>166</NumberOfDistinctValues>
+        <ValueDistribution>
+          <ValueDistributionItem>
+            <Value>Finlande</Value>
+            <Count>33</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Croatie</Value>
+            <Count>20</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Cameroun</Value>
+            <Count>62</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Congo (République démocratique du)</Value>
+            <Count>175</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Malaisie</Value>
+            <Count>81</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Australie</Value>
+            <Count>660</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Égypte</Value>
+            <Count>214</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>États-Unis</Value>
+            <Count>2501</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Guatemala</Value>
+            <Count>219</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Maroc</Value>
+            <Count>192</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Brésil</Value>
+            <Count>469</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Vietnam</Value>
+            <Count>112</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Roumanie</Value>
+            <Count>85</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Lituanie</Value>
+            <Count>25</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Singapour</Value>
+            <Count>65</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Inde</Value>
+            <Count>493</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>République dominicaine</Value>
+            <Count>303</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Angola</Value>
+            <Count>59</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Norvège</Value>
+            <Count>37</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Mali</Value>
+            <Count>22</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Bulgarie</Value>
+            <Count>37</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Madagascar</Value>
+            <Count>27</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Suisse</Value>
+            <Count>39</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Royaume-Uni</Value>
+            <Count>529</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Pérou</Value>
+            <Count>68</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Afrique du Sud</Value>
+            <Count>203</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Argentine</Value>
+            <Count>169</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Philippines</Value>
+            <Count>275</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Cuba</Value>
+            <Count>296</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Japon</Value>
+            <Count>124</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Sénégal</Value>
+            <Count>54</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Indonésie</Value>
+            <Count>469</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Nouvelle-Zélande</Value>
+            <Count>252</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Autriche</Value>
+            <Count>164</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Mexique</Value>
+            <Count>668</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Géorgie</Value>
+            <Count>19</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Nigeria</Value>
+            <Count>332</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>El Salvador</Value>
+            <Count>299</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Hongrie</Value>
+            <Count>27</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Honduras</Value>
+            <Count>279</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Nicaragua</Value>
+            <Count>259</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Kenya</Value>
+            <Count>54</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Ukraine</Value>
+            <Count>186</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Pays-Bas</Value>
+            <Count>184</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Somalie</Value>
+            <Count>32</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Ouganda</Value>
+            <Count>19</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Bolivie</Value>
+            <Count>26</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Italie</Value>
+            <Count>375</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Myanmar (Birmanie)</Value>
+            <Count>56</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Azerbaïdjan</Value>
+            <Count>20</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Zimbabwe</Value>
+            <Count>40</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Biélorussie</Value>
+            <Count>41</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Canada</Value>
+            <Count>181</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Irlande</Value>
+            <Count>49</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Afghanistan</Value>
+            <Count>25</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Cambodge</Value>
+            <Count>21</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Russie</Value>
+            <Count>174</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Suède</Value>
+            <Count>96</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Togo</Value>
+            <Count>20</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Isra‘l</Value>
+            <Count>47</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Haïti</Value>
+            <Count>39</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Turquie</Value>
+            <Count>463</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Belgique</Value>
+            <Count>71</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Arabie saoudite</Value>
+            <Count>151</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Mozambique</Value>
+            <Count>45</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Pologne</Value>
+            <Count>107</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Espagne</Value>
+            <Count>337</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>France</Value>
+            <Count>679</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Algérie</Value>
+            <Count>86</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>République tchèque</Value>
+            <Count>35</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Bénin</Value>
+            <Count>23</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Danemark</Value>
+            <Count>31</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Allemagne</Value>
+            <Count>581</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Venezuela</Value>
+            <Count>93</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Bangladesh</Value>
+            <Count>76</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Ghana</Value>
+            <Count>60</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Pakistan</Value>
+            <Count>116</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Soudan</Value>
+            <Count>40</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Côte-d'Ivoire</Value>
+            <Count>45</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Chili</Value>
+            <Count>75</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Panama</Value>
+            <Count>183</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Libye</Value>
+            <Count>18</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Kirghizistan</Value>
+            <Count>18</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Corée du Sud</Value>
+            <Count>74</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Thaïlande</Value>
+            <Count>127</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Iran</Value>
+            <Count>259</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Ouzbékistan</Value>
+            <Count>22</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Colombie</Value>
+            <Count>151</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Portugal</Value>
+            <Count>36</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Tanzanie</Value>
+            <Count>69</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Irak</Value>
+            <Count>178</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Kazakhstan</Value>
+            <Count>53</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Chine</Value>
+            <Count>549</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Zambie</Value>
+            <Count>46</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Équateur</Value>
+            <Count>24</Count>
+          </ValueDistributionItem>
+        </ValueDistribution>
+      </ColumnValueDistributionProfile>
+    </Profiles>
+  </DataProfileOutput>
+</DataProfile>

@@ -1,0 +1,170 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/9/2025 9:30:54 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ZAYNEB_DHAWEDI"
+  DTS:CreatorName="ZAYNEB_DHAWEDI\zayne"
+  DTS:DTSID="{435E86D3-E07A-427B-AB7C-ACEF97C4A2F3}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="13.0.2165.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="DATA_PROFILING_ALL_SOURCES"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{CCD14509-D719-4477-BBA0-64E389071582}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DATA PROFILING TASK.xml.xml]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{7A6F09A8-17DF-453B-A6B4-5672C42588EF}"
+      DTS:ObjectName="DATA PROFILING TASK.xml.xml">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="C:\Users\zayne\Desktop\BD\DATA PROFILING TASK.xml.xml" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Fichier_type_client.xml]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{D2AA5BC2-3315-48D6-8F16-ED0CE32BEFA7}"
+      DTS:ObjectName="Fichier_type_client.xml">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="C:\Users\zayne\Desktop\BD\Fichier_type_client.xml" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.BD_STG_NV1]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}"
+      DTS:ObjectName="localhost.BD_STG_NV1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BD_STG_NV1;Integrated Security=True;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Data Profiling Task"
+      DTS:CreationName="Microsoft.DataProfilingTask"
+      DTS:Description="Data Profiling Task"
+      DTS:DTSID="{470D0774-349F-4F46-A17F-569D49EBE37C}"
+      DTS:ExecutableType="Microsoft.DataProfilingTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Profiling Task"
+      DTS:TaskContact="Data Profiling Task; Microsoft Corporation; SQL Server 2016; (c) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <DataProfilingTaskData
+          Destination="DATA PROFILING TASK.xml.xml"
+          OverwriteDestination="True">
+          <ProfileInput><![CDATA[<?xml version="1.0" encoding="utf-16"?>
+<DataProfile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.microsoft.com/sqlserver/2008/DataDebugger/">
+  <ProfileVersion>1.0</ProfileVersion>
+  <DataSources />
+  <DataProfileInput>
+    <ProfileMode>Exact</ProfileMode>
+    <Timeout>0</Timeout>
+    <Requests>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Categorie_STG1" />
+        <Column IsWildCard="false" ColumnName="CD_CATEGORIE" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq1">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Client_STG1" />
+        <Column IsWildCard="false" ColumnName="ID_CLIENT" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq2">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Produit_STG1" />
+        <Column IsWildCard="false" ColumnName="CD_PRODUIT" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq3">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Sous_Categorie_STG1" />
+        <Column IsWildCard="false" ColumnName="CD_SOUS_CATEGORIE" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq4">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Type Client_STG1" />
+        <Column IsWildCard="false" ColumnName="CD_TYPE_CLIENT" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq5">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Client_STG1" />
+        <Column IsWildCard="false" ColumnName="CD_POSTAL_CLIENT" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnLengthDistributionProfileRequest ID="LengthDistReq">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Client_STG1" />
+        <Column IsWildCard="false" ColumnName="REGION_CLIENT" />
+        <IgnoreLeadingSpace>false</IgnoreLeadingSpace>
+        <IgnoreTrailingSpace>true</IgnoreTrailingSpace>
+      </ColumnLengthDistributionProfileRequest>
+      <ColumnValueDistributionProfileRequest ID="ValueDistReq">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Categorie_STG1" />
+        <Column IsWildCard="false" ColumnName="LB_CATEGORIE" />
+        <Option>FrequentValues</Option>
+        <FrequentValueThreshold>0.001</FrequentValueThreshold>
+      </ColumnValueDistributionProfileRequest>
+      <ColumnValueDistributionProfileRequest ID="ValueDistReq1">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Type Client_STG1" />
+        <Column IsWildCard="false" ColumnName="LB_TYPE_CLIENT" />
+        <Option>FrequentValues</Option>
+        <FrequentValueThreshold>0.001</FrequentValueThreshold>
+      </ColumnValueDistributionProfileRequest>
+      <ColumnValueDistributionProfileRequest ID="ValueDistReq2">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Sous_Categorie_STG1" />
+        <Column IsWildCard="false" ColumnName="LB_SOUS_CATEGORIE" />
+        <Option>FrequentValues</Option>
+        <FrequentValueThreshold>0.001</FrequentValueThreshold>
+      </ColumnValueDistributionProfileRequest>
+      <ColumnValueDistributionProfileRequest ID="ValueDistReq3">
+        <DataSourceID>{0A18192A-A3A2-4D01-AC04-ED3D8582F49F}</DataSourceID>
+        <Table Schema="dbo" Table="Client_STG1" />
+        <Column IsWildCard="false" ColumnName="PAYS_CLIENT" />
+        <Option>FrequentValues</Option>
+        <FrequentValueThreshold>0.001</FrequentValueThreshold>
+      </ColumnValueDistributionProfileRequest>
+    </Requests>
+  </DataProfileInput>
+  <DataProfileOutput>
+    <Profiles />
+  </DataProfileOutput>
+</DataProfile>]]></ProfileInput>
+        </DataProfilingTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\Data Profiling Task"
+          TopLeft="164.571431374063,47.1058830135834" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

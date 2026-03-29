@@ -1,0 +1,2784 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="3/20/2025 12:49:10 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ZAYNEB_DHAWEDI"
+  DTS:CreatorName="ZAYNEB_DHAWEDI\zayne"
+  DTS:DTSID="{12650C56-9A1C-4665-B198-C88F726F25F2}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="13.0.2165.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="LOAD_FAIT"
+  DTS:PackageType="5"
+  DTS:VersionBuild="61"
+  DTS:VersionGUID="{711AE836-BD32-4F11-9F0C-B6777FF744D7}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Info_vente]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{17F3CF50-7A71-489A-B3EE-8CD0C126848B}"
+      DTS:ObjectName="Info_vente">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x007C_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\zayne\Desktop\BD\SOURCES\INFO_VENTE.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ID_VENTE"
+              DTS:DTSID="{3E6B4D22-90E9-4491-AFA3-1A89CE709F8D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CD_PRODUIT"
+              DTS:DTSID="{10EFA7CD-B6E5-4DF6-8614-656FEB3E546F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DT_VENTE"
+              DTS:DTSID="{478B2E0A-2197-416C-8100-15C1131F8642}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ID_CLIENT"
+              DTS:DTSID="{09159042-268A-4B22-8987-023DDA54CD34}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="QTE_VENTE"
+              DTS:DTSID="{55581791-B390-4EDE-BBFE-E3C910E39951}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PRIX_ACHAT"
+              DTS:DTSID="{AFDEB3A6-0060-4AF2-A35C-082B3E314888}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PRIX_VENTE"
+              DTS:DTSID="{2D15AE31-0356-4982-B7EF-4BD980D9E9EF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="REMISE"
+              DTS:DTSID="{D7A7A58F-EA1A-4C90-92C7-423C3B538724}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PRIX_LIVRAISON"
+              DTS:DTSID="{6C8A8070-3984-42FD-8D92-F72AC477D47A}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\LOAD VENTE DWH"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{E89045E4-C0FA-4C21-A01C-925BBD768C62}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="LOAD VENTE DWH"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\LOAD VENTE DWH\Aggregate"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregate;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Aggregates data with functions such as Average, Sum, Count, Max, and Min. For example, group data to compute the sum of sales per product or the average visits per day."
+              name="Aggregate"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\LOAD VENTE DWH\Aggregate.Inputs[Aggregate Input 1]"
+                  name="Aggregate Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Inputs[Aggregate Input 1].Columns[CD_PRODUIT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CD_PRODUIT"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[CD_PRODUIT]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Inputs[Aggregate Input 1].Columns[ID_CLIENT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ID_CLIENT"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[ID_CLIENT]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Inputs[Aggregate Input 1].Columns[ID_VENTE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ID_VENTE"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[ID_VENTE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Inputs[Aggregate Input 1].Columns[DT_VENTE_]"
+                      cachedDataType="i4"
+                      cachedName="DT_VENTE_"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[DT_VENTE_]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Inputs[Aggregate Input 1].Columns[PRIX_LIVRAISON]"
+                      cachedDataType="decimal"
+                      cachedName="PRIX_LIVRAISON"
+                      cachedScale="3"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[PRIX_LIVRAISON]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Inputs[Aggregate Input 1].Columns[REMISE]"
+                      cachedDataType="decimal"
+                      cachedName="REMISE"
+                      cachedScale="3"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[REMISE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Inputs[Aggregate Input 1].Columns[PRIX_VENTE]"
+                      cachedDataType="decimal"
+                      cachedName="PRIX_VENTE"
+                      cachedScale="3"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[PRIX_VENTE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Inputs[Aggregate Input 1].Columns[PRIX_ACHAT]"
+                      cachedDataType="decimal"
+                      cachedName="PRIX_ACHAT"
+                      cachedScale="3"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[PRIX_ACHAT]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Inputs[Aggregate Input 1].Columns[QTE_VENTE]"
+                      cachedDataType="numeric"
+                      cachedName="QTE_VENTE"
+                      cachedPrecision="18"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[QTE_VENTE]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1]"
+                  name="Aggregate Output 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CD_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CD_PRODUIT]"
+                      name="CD_PRODUIT">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[CD_PRODUIT]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[ID_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[ID_CLIENT]"
+                      name="ID_CLIENT">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[ID_CLIENT]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[DT_VENTE_]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[DT_VENTE_]"
+                      name="DT_VENTE_">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[DT_VENTE_]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.PRIX_LIVRAISON]"
+                      dataType="decimal"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.PRIX_LIVRAISON]"
+                      name="CONVERT &amp; TRANSFORME ALL DATA.PRIX_LIVRAISON"
+                      scale="3">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[PRIX_LIVRAISON]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.REMISE]"
+                      dataType="decimal"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.REMISE]"
+                      name="CONVERT &amp; TRANSFORME ALL DATA.REMISE"
+                      scale="3">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[REMISE]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.PRIX_VENTE]"
+                      dataType="decimal"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.PRIX_VENTE]"
+                      name="CONVERT &amp; TRANSFORME ALL DATA.PRIX_VENTE"
+                      scale="3">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[PRIX_VENTE]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.PRIX_ACHAT]"
+                      dataType="decimal"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.PRIX_ACHAT]"
+                      name="CONVERT &amp; TRANSFORME ALL DATA.PRIX_ACHAT"
+                      scale="3">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[PRIX_ACHAT]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.QTE_VENTE]"
+                      dataType="numeric"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.QTE_VENTE]"
+                      name="CONVERT &amp; TRANSFORME ALL DATA.QTE_VENTE"
+                      precision="18">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[QTE_VENTE]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[ID_VENTE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[ID_VENTE]"
+                      name="ID_VENTE">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[ID_VENTE]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="CONVERT &amp; TRANSFORME ALL DATA"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Inputs[Derived Column Input].Columns[DT_VENTE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DT_VENTE"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[DT_VENTE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Inputs[Derived Column Input].Columns[QTE_VENTE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="QTE_VENTE"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[QTE_VENTE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Inputs[Derived Column Input].Columns[PRIX_ACHAT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PRIX_ACHAT"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[PRIX_ACHAT]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Inputs[Derived Column Input].Columns[PRIX_VENTE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PRIX_VENTE"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[PRIX_VENTE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Inputs[Derived Column Input].Columns[REMISE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="REMISE"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[REMISE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Inputs[Derived Column Input].Columns[PRIX_LIVRAISON]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PRIX_LIVRAISON"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[PRIX_LIVRAISON]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[QTE_VENTE]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[QTE_VENTE]"
+                      name="QTE_VENTE"
+                      precision="18"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_NUMERIC,18,0)#{Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[QTE_VENTE]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_NUMERIC,18,0)QTE_VENTE</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[PRIX_ACHAT]"
+                      dataType="decimal"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[PRIX_ACHAT]"
+                      name="PRIX_ACHAT"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DECIMAL,3)#{Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[PRIX_ACHAT]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DECIMAL,3)PRIX_ACHAT</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[PRIX_VENTE]"
+                      dataType="decimal"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[PRIX_VENTE]"
+                      name="PRIX_VENTE"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DECIMAL,3)#{Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[PRIX_VENTE]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DECIMAL,3)PRIX_VENTE</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[REMISE]"
+                      dataType="decimal"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[REMISE]"
+                      name="REMISE"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DECIMAL,3)#{Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[REMISE]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DECIMAL,3)REMISE</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[PRIX_LIVRAISON]"
+                      dataType="decimal"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[PRIX_LIVRAISON]"
+                      name="PRIX_LIVRAISON"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DECIMAL,3)#{Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[PRIX_LIVRAISON]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DECIMAL,3)PRIX_LIVRAISON</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[DT_VENTE_]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output].Columns[DT_VENTE_]"
+                      name="DT_VENTE_"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)[REPLACE](#{Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[DT_VENTE]},"-","")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)REPLACE(DT_VENTE,"-","")</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LOAD VENTE DWH\Fichier INFO VENTE"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1036"
+              name="Fichier INFO VENTE"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Info_vente]"
+                  connectionManagerRefId="Package.ConnectionManagers[Info_vente]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[ID_VENTE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[ID_VENTE]"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[ID_VENTE]"
+                      name="ID_VENTE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[CD_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[CD_PRODUIT]"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[CD_PRODUIT]"
+                      name="CD_PRODUIT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[DT_VENTE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[DT_VENTE]"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[DT_VENTE]"
+                      name="DT_VENTE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[ID_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[ID_CLIENT]"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[ID_CLIENT]"
+                      name="ID_CLIENT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[QTE_VENTE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[QTE_VENTE]"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[QTE_VENTE]"
+                      name="QTE_VENTE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[PRIX_ACHAT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[PRIX_ACHAT]"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[PRIX_ACHAT]"
+                      name="PRIX_ACHAT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[PRIX_VENTE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[PRIX_VENTE]"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[PRIX_VENTE]"
+                      name="PRIX_VENTE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[REMISE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[REMISE]"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[REMISE]"
+                      name="REMISE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[PRIX_LIVRAISON]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[PRIX_LIVRAISON]"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].Columns[PRIX_LIVRAISON]"
+                      name="PRIX_LIVRAISON"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[ID_VENTE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ID_VENTE" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[CD_PRODUIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CD_PRODUIT" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[DT_VENTE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DT_VENTE" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[ID_CLIENT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ID_CLIENT" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[QTE_VENTE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="QTE_VENTE" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[PRIX_ACHAT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PRIX_ACHAT" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[PRIX_VENTE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PRIX_VENTE" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[REMISE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="REMISE" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output].ExternalColumns[PRIX_LIVRAISON]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PRIX_LIVRAISON" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LOAD VENTE DWH\INSERT FAIT"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="INSERT FAIT"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[FAIT_VENTE]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\LOAD VENTE DWH\INSERT FAIT.Connections[OleDbConnection]"
+                  connectionManagerID="{B24DC8E6-8DE9-403B-BB89-0C2625BF747C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BD_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].Columns[ID_VENTE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ID_VENTE"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[ID_VENTE]"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[ID_VENTE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].Columns[ID_PROD]"
+                      cachedDataType="numeric"
+                      cachedName="ID_PROD"
+                      cachedPrecision="18"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[ID_PROD]"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup Match Output].Columns[ID_PROD]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].Columns[ID_CLT]"
+                      cachedDataType="numeric"
+                      cachedName="ID_CLT"
+                      cachedPrecision="18"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[ID_CLT]"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup Match Output].Columns[ID_CLT]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].Columns[CONVERT &amp; TRANSFORME ALL DATA.PRIX_LIVRAISON]"
+                      cachedDataType="decimal"
+                      cachedName="CONVERT &amp; TRANSFORME ALL DATA.PRIX_LIVRAISON"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[PRIX_LIVRAISON]"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.PRIX_LIVRAISON]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].Columns[CONVERT &amp; TRANSFORME ALL DATA.REMISE]"
+                      cachedDataType="decimal"
+                      cachedName="CONVERT &amp; TRANSFORME ALL DATA.REMISE"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[REMISE]"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.REMISE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].Columns[CONVERT &amp; TRANSFORME ALL DATA.PRIX_VENTE]"
+                      cachedDataType="decimal"
+                      cachedName="CONVERT &amp; TRANSFORME ALL DATA.PRIX_VENTE"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[PRIX_VENTE]"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.PRIX_VENTE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].Columns[CONVERT &amp; TRANSFORME ALL DATA.PRIX_ACHAT]"
+                      cachedDataType="decimal"
+                      cachedName="CONVERT &amp; TRANSFORME ALL DATA.PRIX_ACHAT"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[PRIX_ACHAT]"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.PRIX_ACHAT]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].Columns[CONVERT &amp; TRANSFORME ALL DATA.QTE_VENTE]"
+                      cachedDataType="numeric"
+                      cachedName="CONVERT &amp; TRANSFORME ALL DATA.QTE_VENTE"
+                      cachedPrecision="18"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[QTE_VENTE]"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CONVERT &amp; TRANSFORME ALL DATA.QTE_VENTE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].Columns[ID_DATE]"
+                      cachedDataType="i4"
+                      cachedName="ID_DATE"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[ID_DATE]"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup Match Output].Columns[ID_DATE]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[PRIX_LIVRAISON]"
+                      dataType="numeric"
+                      name="PRIX_LIVRAISON"
+                      precision="28"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[REMISE]"
+                      dataType="numeric"
+                      name="REMISE"
+                      precision="28"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[PRIX_VENTE]"
+                      dataType="numeric"
+                      name="PRIX_VENTE"
+                      precision="28"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[PRIX_ACHAT]"
+                      dataType="numeric"
+                      name="PRIX_ACHAT"
+                      precision="28"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[QTE_VENTE]"
+                      dataType="numeric"
+                      name="QTE_VENTE"
+                      precision="18" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[ID_VENTE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ID_VENTE" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[ID_PROD]"
+                      dataType="numeric"
+                      name="ID_PROD"
+                      precision="18" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[ID_DATE]"
+                      dataType="i4"
+                      name="ID_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input].ExternalColumns[ID_CLT]"
+                      dataType="numeric"
+                      name="ID_CLT"
+                      precision="18" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LOAD VENTE DWH\INSERT FAIT.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\INSERT FAIT.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\INSERT FAIT.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\INSERT FAIT.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="RECHERCHE ID_CLIENT"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[DWH_Client]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[DWH_Client]) [refTable]
+where [refTable].[ID_CLIENT] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ID" dataType="DT_NUMERIC" length="0" precision="18" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ID_CLIENT" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="NOM_CLIENT" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="PREN_CLIENT" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CD_POSTAL_CLIENT" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="VILLE_CLIENT" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="PAYS_CLIENT" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="REGION_CLIENT" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CD_TYPE_CLIENT" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="LB_TYPE_CLIENT" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[ID_CLIENT]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Connections[OleDbConnection]"
+                  connectionManagerID="{B24DC8E6-8DE9-403B-BB89-0C2625BF747C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BD_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Inputs[Lookup Input].Columns[ID_CLIENT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ID_CLIENT"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[ID_CLIENT]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ID_CLIENT</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup Match Output].Columns[ID_CLT]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup Match Output].Columns[ID_CLT]"
+                      name="ID_CLT"
+                      precision="18"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ID</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="RECHERCHE ID_PRODUIT"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[DWH_Produit]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[DWH_Produit]) [refTable]
+where [refTable].[CD_PRODUIT] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ID" dataType="DT_NUMERIC" length="0" precision="18" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CD_PRODUIT" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="NOM_PRODUIT" dataType="DT_STR" length="250" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="PRIX_ACHAT_PRODUIT" dataType="DT_NUMERIC" length="0" precision="18" scale="4" codePage="0"/&gt;&lt;referenceColumn name="PRIX_VENTE_PRODUIT" dataType="DT_NUMERIC" length="0" precision="18" scale="4" codePage="0"/&gt;&lt;referenceColumn name="CD_SOUS_CATEGORIE" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="LB_SOUS_CATEGORIE" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CD_CATEGORIE" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="LB_CATEGORIE" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CD_PRODUIT]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Connections[OleDbConnection]"
+                  connectionManagerID="{B24DC8E6-8DE9-403B-BB89-0C2625BF747C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BD_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Inputs[Lookup Input].Columns[CD_PRODUIT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CD_PRODUIT"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[CD_PRODUIT]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">CD_PRODUIT</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup Match Output].Columns[ID_PROD]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup Match Output].Columns[ID_PROD]"
+                      name="ID_PROD"
+                      precision="18"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ID</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LOAD VENTE DWH\RECHERCHE_DATE"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="RECHERCHE_DATE"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[DWH_Date]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[DWH_Date]) [refTable]
+where [refTable].[DateKey] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FullDateAlternateKey" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DayNumberOfWeek" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DayNameOfWeek" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DayNumberOfMonth" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DayNumberOfYear" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="WeekNumberOfYear" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="MonthName" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="MonthNumberOfYear" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CalendarQuarter" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CalendarYear" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CalendarSemester" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FiscalQuarter" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FiscalYear" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FiscalSemester" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[DT_VENTE_]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Connections[OleDbConnection]"
+                  connectionManagerID="{B24DC8E6-8DE9-403B-BB89-0C2625BF747C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BD_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Inputs[Lookup Input].Columns[DT_VENTE_]"
+                      cachedDataType="i4"
+                      cachedName="DT_VENTE_"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[DT_VENTE_]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">DateKey</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup Match Output].Columns[ID_DATE]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup Match Output].Columns[ID_DATE]"
+                      name="ID_DATE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DateKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="RECHERCHE_FAIT"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[FAIT_VENTE]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[FAIT_VENTE]) [refTable]
+where [refTable].[ID_VENTE] = ? and [refTable].[ID_PROD] = ? and [refTable].[ID_DATE] = ? and [refTable].[ID_CLT] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ID_VENTE" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="ID_PROD" dataType="DT_NUMERIC" length="0" precision="18" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ID_DATE" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ID_CLT" dataType="DT_NUMERIC" length="0" precision="18" scale="0" codePage="0"/&gt;&lt;referenceColumn name="PRIX_LIVRAISON" dataType="DT_NUMERIC" length="0" precision="28" scale="3" codePage="0"/&gt;&lt;referenceColumn name="REMISE" dataType="DT_NUMERIC" length="0" precision="28" scale="3" codePage="0"/&gt;&lt;referenceColumn name="PRIX_VENTE" dataType="DT_NUMERIC" length="0" precision="28" scale="3" codePage="0"/&gt;&lt;referenceColumn name="PRIX_ACHAT" dataType="DT_NUMERIC" length="0" precision="28" scale="3" codePage="0"/&gt;&lt;referenceColumn name="QTE_VENTE" dataType="DT_NUMERIC" length="0" precision="18" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[ID_VENTE]};#{Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup Match Output].Columns[ID_PROD]};#{Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup Match Output].Columns[ID_DATE]};#{Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup Match Output].Columns[ID_CLT]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Connections[OleDbConnection]"
+                  connectionManagerID="{B24DC8E6-8DE9-403B-BB89-0C2625BF747C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BD_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Inputs[Lookup Input].Columns[ID_VENTE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ID_VENTE"
+                      lineageId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1].Columns[ID_VENTE]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ID_VENTE</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Inputs[Lookup Input].Columns[ID_PROD]"
+                      cachedDataType="numeric"
+                      cachedName="ID_PROD"
+                      cachedPrecision="18"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup Match Output].Columns[ID_PROD]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ID_PROD</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Inputs[Lookup Input].Columns[ID_DATE]"
+                      cachedDataType="i4"
+                      cachedName="ID_DATE"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup Match Output].Columns[ID_DATE]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ID_DATE</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Inputs[Lookup Input].Columns[ID_CLT]"
+                      cachedDataType="numeric"
+                      cachedName="ID_CLT"
+                      cachedPrecision="18"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup Match Output].Columns[ID_CLT]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ID_CLT</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[ID_VENTE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="50"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[ID_VENTE]"
+                      name="ID_VENTE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ID_VENTE</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[ID_PROD]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[ID_PROD]"
+                      name="ID_PROD"
+                      precision="18"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ID_PROD</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[ID_DATE]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[ID_DATE]"
+                      name="ID_DATE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ID_DATE</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[ID_CLT]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[ID_CLT]"
+                      name="ID_CLT"
+                      precision="18"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ID_CLT</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[PRIX_LIVRAISON]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[PRIX_LIVRAISON]"
+                      name="PRIX_LIVRAISON"
+                      precision="28"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">PRIX_LIVRAISON</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[REMISE]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[REMISE]"
+                      name="REMISE"
+                      precision="28"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">REMISE</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[PRIX_VENTE]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[PRIX_VENTE]"
+                      name="PRIX_VENTE"
+                      precision="28"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">PRIX_VENTE</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[PRIX_ACHAT]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[PRIX_ACHAT]"
+                      name="PRIX_ACHAT"
+                      precision="28"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">PRIX_ACHAT</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[QTE_VENTE]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[QTE_VENTE]"
+                      name="QTE_VENTE"
+                      precision="18"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">QTE_VENTE</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LOAD VENTE DWH\UPDATE_FAIT"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="UPDATE_FAIT"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">update [FAIT_VENTE] 
+set 
+[PRIX_LIVRAISON]=?,
+[REMISE]=?,
+[PRIX_VENTE]=?,
+[PRIX_ACHAT]=?,
+[QTE_VENTE]=?
+where 
+[ID_PROD]=? and 
+[ID_DATE]=? and 
+[ID_CLT]=? and 
+[ID_VENTE]=? </property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Connections[OleDbConnection]"
+                  connectionManagerID="{B24DC8E6-8DE9-403B-BB89-0C2625BF747C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BD_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].Columns[PRIX_LIVRAISON]"
+                      cachedDataType="numeric"
+                      cachedName="PRIX_LIVRAISON"
+                      cachedPrecision="28"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[PRIX_LIVRAISON]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].Columns[REMISE]"
+                      cachedDataType="numeric"
+                      cachedName="REMISE"
+                      cachedPrecision="28"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[REMISE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].Columns[PRIX_VENTE]"
+                      cachedDataType="numeric"
+                      cachedName="PRIX_VENTE"
+                      cachedPrecision="28"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[PRIX_VENTE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].Columns[PRIX_ACHAT]"
+                      cachedDataType="numeric"
+                      cachedName="PRIX_ACHAT"
+                      cachedPrecision="28"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[PRIX_ACHAT]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].Columns[QTE_VENTE]"
+                      cachedDataType="numeric"
+                      cachedName="QTE_VENTE"
+                      cachedPrecision="18"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[QTE_VENTE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].Columns[ID_PROD]"
+                      cachedDataType="numeric"
+                      cachedName="ID_PROD"
+                      cachedPrecision="18"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[ID_PROD]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].Columns[ID_DATE]"
+                      cachedDataType="i4"
+                      cachedName="ID_DATE"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[ID_DATE]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].Columns[ID_CLT]"
+                      cachedDataType="numeric"
+                      cachedName="ID_CLT"
+                      cachedPrecision="18"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[ID_CLT]" />
+                    <inputColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].Columns[ID_VENTE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ID_VENTE"
+                      externalMetadataColumnId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_8]"
+                      lineageId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output].Columns[ID_VENTE]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="numeric"
+                      name="Param_0"
+                      precision="28"
+                      scale="3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="numeric"
+                      name="Param_1"
+                      precision="28"
+                      scale="3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="numeric"
+                      name="Param_2"
+                      precision="28"
+                      scale="3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      dataType="numeric"
+                      name="Param_3"
+                      precision="28"
+                      scale="3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      dataType="numeric"
+                      name="Param_4"
+                      precision="18">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      dataType="numeric"
+                      name="Param_5"
+                      precision="18">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      dataType="i4"
+                      name="Param_6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      dataType="numeric"
+                      name="Param_7"
+                      precision="18">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input].ExternalColumns[Param_8]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Param_8">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\UPDATE_FAIT.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LOAD VENTE DWH\UPDATE_FAIT.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LOAD VENTE DWH\UPDATE_FAIT.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\LOAD VENTE DWH.Paths[Aggregate Output 1]"
+              endId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Inputs[Lookup Input]"
+              name="Aggregate Output 1"
+              startId="Package\LOAD VENTE DWH\Aggregate.Outputs[Aggregate Output 1]" />
+            <path
+              refId="Package\LOAD VENTE DWH.Paths[Derived Column Output]"
+              endId="Package\LOAD VENTE DWH\Aggregate.Inputs[Aggregate Input 1]"
+              name="Derived Column Output"
+              startId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\LOAD VENTE DWH.Paths[Flat File Source Output]"
+              endId="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA.Inputs[Derived Column Input]"
+              name="Flat File Source Output"
+              startId="Package\LOAD VENTE DWH\Fichier INFO VENTE.Outputs[Flat File Source Output]" />
+            <path
+              refId="Package\LOAD VENTE DWH.Paths[Lookup Match Output]"
+              endId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\LOAD VENTE DWH.Paths[Lookup Match Output1]"
+              endId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\LOAD VENTE DWH\RECHERCHE_DATE.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\LOAD VENTE DWH.Paths[Lookup Match Output2]"
+              endId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\LOAD VENTE DWH.Paths[Lookup Match Output3]"
+              endId="Package\LOAD VENTE DWH\UPDATE_FAIT.Inputs[OLE DB Command Input]"
+              name="Lookup Match Output"
+              startId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\LOAD VENTE DWH.Paths[Lookup No Match Output]"
+              endId="Package\LOAD VENTE DWH\INSERT FAIT.Inputs[OLE DB Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\LOAD VENTE DWH\RECHERCHE_FAIT.Outputs[Lookup No Match Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\LOAD VENTE DWH"
+          TopLeft="142.857145289986,105.835295601946" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\LOAD VENTE DWH">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\LOAD VENTE DWH\RECHERCHE_DATE"
+          TopLeft="552.800000613076,140.141175114985" />
+        <NodeLayout
+          Size="254.4,41.6"
+          Id="Package\LOAD VENTE DWH\CONVERT &amp; TRANSFORME ALL DATA"
+          TopLeft="13.4857134390851,115.294118882545" />
+        <NodeLayout
+          Size="201.6,41.6"
+          Id="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT"
+          TopLeft="502.628571963797,15.0588219678938" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\LOAD VENTE DWH\RECHERCHE_FAIT"
+          TopLeft="557.257151216391,427.011768069152" />
+        <NodeLayout
+          Size="144.8,41.6"
+          Id="Package\LOAD VENTE DWH\UPDATE_FAIT"
+          TopLeft="775.200011648451,645.223533512894" />
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\LOAD VENTE DWH\Fichier INFO VENTE"
+          TopLeft="57.1428569579613,17.4117647144621" />
+        <NodeLayout
+          Size="192,41.6"
+          Id="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT"
+          TopLeft="537.271429194237,279.288233972833" />
+        <NodeLayout
+          Size="140,41.6"
+          Id="Package\LOAD VENTE DWH\INSERT FAIT"
+          TopLeft="401.600002384186,636.329411567371" />
+        <NodeLayout
+          Size="126.4,41.6"
+          Id="Package\LOAD VENTE DWH\Aggregate"
+          TopLeft="90.3571421564842,262.017647728046" />
+        <EdgeLayout
+          Id="Package\LOAD VENTE DWH.Paths[Derived Column Output]"
+          TopLeft="137.254761131118,156.894118882545">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,105.1235288455"
+              Start="0,0"
+              End="0,97.6235288455001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,97.6235288455001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\LOAD VENTE DWH.Paths[Aggregate Output 1]"
+          TopLeft="173.290475489818,262.017647728046">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="397.871429807313,-205.358825760152"
+              Start="0,0"
+              End="397.871429807313,-197.858825760152">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-99.2702324493033" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-99.2702324493033"
+                    Point2="0,-103.270232449303"
+                    Point3="4,-103.270232449303" />
+                  <mssgle:LineSegment
+                    End="393.871429807313,-103.270232449303" />
+                  <mssgle:CubicBezierSegment
+                    Point1="393.871429807313,-103.270232449303"
+                    Point2="397.871429807313,-103.270232449303"
+                    Point3="397.871429807313,-107.270232449303" />
+                  <mssgle:LineSegment
+                    End="397.871429807313,-197.858825760152" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\LOAD VENTE DWH.Paths[Lookup No Match Output]"
+          TopLeft="613.523817883057,468.611768069152">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-141.923815498871,167.717643498219"
+              Start="0,0"
+              End="-141.923815498871,160.217643498219">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,64.0546591887005" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,64.0546591887005"
+                    Point2="0,68.0546591887005"
+                    Point3="-4,68.0546591887005" />
+                  <mssgle:LineSegment
+                    End="-137.923815498871,68.0546591887005" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-137.923815498871,68.0546591887005"
+                    Point2="-141.923815498871,68.0546591887005"
+                    Point3="-141.923815498871,72.0546591887005" />
+                  <mssgle:LineSegment
+                    End="-141.923815498871,160.217643498219" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-126.768294468186,73.0546591887005,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\LOAD VENTE DWH.Paths[Lookup Match Output3]"
+          TopLeft="665.790484549724,468.611768069152">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="181.809527098727,176.611765443743"
+              Start="0,0"
+              End="181.809527098727,169.111765443743">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,67.6636202089033" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,67.6636202089033"
+                    Point2="0,71.6636202089033"
+                    Point3="4,71.6636202089033" />
+                  <mssgle:LineSegment
+                    End="177.809527098727,71.6636202089033" />
+                  <mssgle:CubicBezierSegment
+                    Point1="177.809527098727,71.6636202089033"
+                    Point2="181.809527098727,71.6636202089033"
+                    Point3="181.809527098727,75.6636202089033" />
+                  <mssgle:LineSegment
+                    End="181.809527098727,169.111765443743" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="42.7133768306136,76.6636202089033,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\LOAD VENTE DWH.Paths[Lookup Match Output2]"
+          TopLeft="636.464290205314,320.888233972833">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,106.123534096319"
+              Start="0,0"
+              End="0,98.6235340963185">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,98.6235340963185" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,43.5070795481593,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\LOAD VENTE DWH.Paths[Lookup Match Output1]"
+          TopLeft="635.235714903656,181.741175114985">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,97.5470588578484"
+              Start="0,0"
+              End="0,90.0470588578484">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,90.0470588578484" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,39.2188419289242,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\LOAD VENTE DWH.Paths[Lookup Match Output]"
+          TopLeft="636.44761962177,56.6588219678938">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,83.4823531470909"
+              Start="0,0"
+              End="0,75.9823531470909">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,75.9823531470909" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,32.1864890735455,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\LOAD VENTE DWH.Paths[Flat File Source Output]"
+          TopLeft="141.914285198523,59.0117647144621">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56.2823541680833"
+              Start="0,0"
+              End="0,48.7823541680833">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,48.7823541680833" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\LOAD VENTE DWH\RECHERCHE_DATE">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DWH_Date]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\LOAD VENTE DWH\RECHERCHE ID_PRODUIT">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DWH_Produit]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\LOAD VENTE DWH\RECHERCHE_FAIT">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[FAIT_VENTE]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\LOAD VENTE DWH\RECHERCHE ID_CLIENT">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DWH_Client]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\LOAD VENTE DWH\INSERT FAIT">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
